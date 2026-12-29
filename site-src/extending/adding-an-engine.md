@@ -64,9 +64,17 @@ the exporter log as `Failed to convert native metric`.
 
 The end-to-end test in [`test/e2e`](https://github.com/kubernetes-sigs/model-serving-signals/tree/main/test/e2e)
 drives a simulated engine and asserts the exporter's contract metrics match the engine's native metrics for
-every signal in the profile. If a CPU simulator exists for your engine, add it to the pod built in
-`test/e2e/utils.go` and wire it into the harness so the new profile is exercised in CI. Run `make test-e2e`
-to confirm it passes. See the [e2e README](https://github.com/kubernetes-sigs/model-serving-signals/blob/main/test/e2e/README.md).
+every signal in the profile. If a CPU simulator exists for your engine, add its manifests under
+`config/manifests/mocker/<engine>/`, following the existing engines:
+
+- A Service with ports named `inference`, `engine-metrics` and `contract`.
+- The staging exporter image, so the test can replace it with the image under test.
+- The profile maps `gen_ai.server.request.running`; the test waits on it before comparing.
+
+Run it with `E2E_PROFILE=config/profiles/<engine>.yaml E2E_MANIFEST_DIR=config/manifests/mocker/<engine> make test-e2e`,
+and add a presubmit job for the engine in
+[kubernetes/test-infra](https://github.com/kubernetes/test-infra/tree/master/config/jobs/kubernetes-sigs/model-serving-signals)
+to run it in CI. See the [e2e README](https://github.com/kubernetes-sigs/model-serving-signals/blob/main/test/e2e/README.md).
 
 ## Trying a profile without rebuilding
 

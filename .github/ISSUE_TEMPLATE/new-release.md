@@ -63,7 +63,8 @@ This document defines the process for releasing Model Serving Signals.
 
 1. Update release-specific content, generate release artifacts, and stage the changes.
 
-   Currently this is done manually: in all files under `config/manifests`, replace the staging metrics-exporter image
+   Currently this is done manually: in the YAML files under `config/manifests` (not the READMEs, which describe the
+   staging image), replace the staging metrics-exporter image
 
    ```
    us-central1-docker.pkg.dev/k8s-staging-images/model-serving-signals/metrics-exporter:main

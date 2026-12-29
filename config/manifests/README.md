@@ -36,6 +36,11 @@ The vLLM example above also works for TRT-LLM (`trtllm-serve`) with these change
   `trtllm_kv_cache_utilization` and the exporter skips `gen_ai.server.kv_cache.utilization`.
 - Run the exporter with `--profile=/config/profiles/trt-llm.yaml` and `--engine-metrics-path=/prometheus/metrics`.
 
+## TokenSpeed + exporter sidecar
+
+[`tokenspeed/`](tokenspeed/) deploys a TokenSpeed server with the metrics exporter sidecar on one NVIDIA GPU.
+See its [README](tokenspeed/README.md) for how to run it.
+
 ## Mocker (CPU only)
 
 [`mocker/`](mocker/) runs each engine without a GPU. We use [Dynamo mocker](https://docs.nvidia.com/dynamo/knowledge-base/concepts/simulation/kubernetes-mocker)

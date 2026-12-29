@@ -11,8 +11,9 @@ Adding a signal touches the following places:
 | 1. Declare the signal | `pkg/contract/signals.go` | Always |
 | 2. Map it in each engine profile | `config/profiles/<engine>.yaml` | Always, for every engine that provides it |
 | 3. Add a converter | `pkg/translator/translator.go` | Only if the signal uses an instrument type the translator does not re-emit yet |
-| 4. Update the contract documentation | [Model server contract](../overview/contract/index.md) | Always |
-| 5. Add it to the Grafana dashboard | [Adding a signal to the dashboard](https://github.com/kubernetes-sigs/model-serving-signals/tree/main/grafana#adding-a-signal-to-the-dashboard) | Always |
+| 4. Verify end-to-end | `make test-e2e` | For engines with a simulator |
+| 5. Update the contract documentation | [Model server contract](../overview/contract/index.md) | Always |
+| 6. Add it to the Grafana dashboard | [Adding a signal to the dashboard](https://github.com/kubernetes-sigs/model-serving-signals/tree/main/grafana#adding-a-signal-to-the-dashboard) | Always |
 
 ## 1. Declare the signal in the contract
 
@@ -92,10 +93,9 @@ the exporter refuses to start with `unsupported ... signal`. To support it:
 
 ## 4. Verify end-to-end
 
-Selectors can be tested end to end against simulated inference engines. The current
-[`test/e2e` harness](https://github.com/kubernetes-sigs/model-serving-signals/tree/main/test/e2e)
-looks up mapping strings as native metric names in `checkExporter` and `waitForRunning`. Extending those
-helpers to check label selectors is planned as a follow-up.
+The [`test/e2e` harness](https://github.com/kubernetes-sigs/model-serving-signals/tree/main/test/e2e)
+parses each mapping as a selector, picks the matching native samples from the engine's scrape, and checks that
+the exporter emits the same series under the contract name. Bare names and label selectors are both covered.
 
 Run `make test-e2e` for the catalog profiles currently covered by the simulators. When adding a selector,
 also verify its expected samples against a real or saved engine scrape.
@@ -104,7 +104,7 @@ also verify its expected samples against a real or saved engine scrape.
 
 Add the signal to the table in the [Model server contract](../overview/contract/index.md), including its
 standard name, stability level, instrument type, unit, and semantics. Add the corresponding native metric name to the
-[Engine mappings](../overview/contract/engine-mappings.md) tab of each engine that provides it, matching the engine profiles; use `N/A` for engines that do not provide it.
+[Engine mappings](../overview/contract/engine-mappings.md) tab of each engine that provides it, matching the engine profiles; use `—` for engines that do not provide it.
 
 ## 6. Add the signal to the Grafana dashboard
 

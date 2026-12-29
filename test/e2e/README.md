@@ -80,11 +80,12 @@ The steps below show how to test real GPU model using vllm.
 
 ### Steps
 
-1. Set the required namespace and `metrics-exporter` image:
+1. Set the required namespace and `metrics-exporter` image. An image that is already set, for example
+   during a release, is kept:
 
     ```shell
     export NAMESPACE=model-serving-signals-e2e
-    export METRICS_EXPORTER_IMAGE=registry.k8s.io/model-serving-signals/metrics-exporter:v0.1.0
+    export METRICS_EXPORTER_IMAGE=${METRICS_EXPORTER_IMAGE:-registry.k8s.io/model-serving-signals/metrics-exporter:v0.1.0}
     ```
 
 1. Create the namespace:
